@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <meta name="description" content="AI Empire portfolio operations dashboard prototype">
+  <title>AI Empire — Portfolio command center</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="AI Empire home">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">AI <strong>EMPIRE</strong></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-link" data-view="businesses"><span class="nav-icon">▦</span> Businesses <span class="nav-count" id="business-count">0</span></button>
+        <button class="nav-link" data-view="approvals"><span class="nav-icon">✓</span> Approvals <span class="nav-count alert-count" id="nav-pending">0</span></button>
+        <button class="nav-link" data-view="insights"><span class="nav-icon">⌁</span> Insights</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="ai-status"><span class="status-dot"></span><div><strong>AI assistants</strong><small>All systems operational</small></div></div>
+        <button class="profile-button" type="button" aria-label="Current user: Alex Morgan">
+          <span class="avatar">AM</span><span class="profile-text"><strong>Alex Morgan</strong><small>Owner</small></span><span class="profile-menu">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Portfolio</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="Search businesses..." aria-label="Search businesses"><kbd>⌘ K</kbd></label>
+          <button class="icon-button notification-button" type="button" aria-label="Pending approvals" data-view="approvals">♧<span class="notification-dot" id="notification-dot"></span></button>
+          <span class="top-avatar" aria-hidden="true">AM</span>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="view active" id="view-overview" aria-labelledby="page-title">
+          <div class="page-heading">
+            <div><p class="eyebrow" id="today-label">PORTFOLIO OVERVIEW</p><h1 id="page-title">Good morning, Alex <span class="wave">✳</span></h1><p class="subtitle">Here’s what’s happening across your businesses today.</p></div>
+            <button class="button button-primary" type="button" data-open-modal><span>＋</span> Add business</button>
+          </div>
+          <div class="metrics-grid">
+            <article class="metric-card"><div class="metric-top"><span>Total revenue</span><span class="metric-icon purple">↗</span></div><strong class="metric-value">$284,590</strong><div class="metric-foot"><span class="positive">↑ 12.8%</span><span>vs. last month</span><span class="sparkline purple-line">▁▂▁▃▂▄▃▅</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Operating costs</span><span class="metric-icon orange">⌁</span></div><strong class="metric-value">$96,240</strong><div class="metric-foot"><span class="positive">↓ 3.2%</span><span>vs. last month</span><span class="sparkline orange-line">▃▂▄▃▅▃▂▄</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Active businesses</span><span class="metric-icon blue">▦</span></div><strong class="metric-value" id="metric-business-count">0</strong><div class="metric-foot"><span class="neutral">Across your portfolio</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Needs your review</span><span class="metric-icon green">✓</span></div><strong class="metric-value" id="metric-pending-count">0</strong><div class="metric-foot"><span class="neutral">Human approval required</span><button class="text-link" type="button" data-view="approvals">Review queue →</button></div></article>
+          </div>
+          <div class="content-grid">
+            <article class="panel revenue-panel">
+              <div class="panel-heading"><div><h2>Portfolio performance</h2><p>Revenue across all businesses</p></div><button class="select-button" type="button" aria-label="Selected time range: Last 7 months">Last 7 months <span>⌄</span></button></div>
+              <div class="chart-summary"><strong>$284,590</strong><span class="positive">↑ 12.8%</span></div>
+              <div class="bar-chart" role="img" aria-label="Revenue trend from January through July, increasing overall">
+                <div class="chart-y"><span>$80k</span><span>$60k</span><span>$40k</span><span>$20k</span><span>$0</span></div>
+                <div class="chart-area"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div><div class="bars"><div class="bar-group"><i style="--h:39%"></i><i class="bar-muted" style="--h:30%"></i><small>Jan</small></div><div class="bar-group"><i style="--h:48%"></i><i class="bar-muted" style="--h:36%"></i><small>Feb</small></div><div class="bar-group"><i style="--h:43%"></i><i class="bar-muted" style="--h:33%"></i><small>Mar</small></div><div class="bar-group"><i style="--h:60%"></i><i class="bar-muted" style="--h:46%"></i><small>Apr</small></div><div class="bar-group"><i style="--h:56%"></i><i class="bar-muted" style="--h:43%"></i><small>May</small></div><div class="bar-group"><i style="--h:73%"></i><i class="bar-muted" style="--h:55%"></i><small>Jun</small></div><div class="bar-group"><i style="--h:89%"></i><i class="bar-muted" style="--h:68%"></i><small>Jul</small></div></div></div>
+              </div><div class="chart-legend"><span><i class="legend-current"></i> This year</span><span><i class="legend-previous"></i> Last year</span></div>
+            </article>
+            <article class="panel approvals-panel"><div class="panel-heading"><div><h2>Needs your review</h2><p>AI-prepared actions awaiting approval</p></div><button class="plain-arrow" type="button" data-view="approvals" aria-label="View all approvals">→</button></div><div id="overview-approvals" class="approval-list"></div><button class="button button-secondary full-width" type="button" data-view="approvals">Open approval inbox</button></article>
+          </div>
+          <div class="lower-grid">
+            <article class="panel businesses-panel"><div class="panel-heading"><div><h2>Your businesses</h2><p>A snapshot of your portfolio</p></div><button class="text-link" type="button" data-view="businesses">View all →</button></div><div id="overview-businesses" class="business-rows"></div></article>
+            <article class="panel activity-panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>Latest updates from your assistants</p></div></div><div class="activity-list"><div class="activity-item"><span class="activity-icon violet-bg">✦</span><div><p><strong>Weekly sales report</strong> is ready for review</p><small>Northstar Studio · 18 min ago</small></div></div><div class="activity-item"><span class="activity-icon blue-bg">↗</span><div><p>Campaign performance is up <strong>8%</strong></p><small>Juniper Goods · 1 hour ago</small></div></div><div class="activity-item"><span class="activity-icon green-bg">✓</span><div><p>Inventory forecast updated</p><small>Northstar Studio · 3 hours ago</small></div></div></div></article>
+          </div>
+          <p class="demo-note"><span>ⓘ</span> Demo workspace · Sample data only. AI suggestions are not executed automatically.</p>
+        </section>
+
+        <section class="view" id="view-businesses" aria-labelledby="businesses-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">PORTFOLIO</p><h1 id="businesses-title">Your businesses</h1><p class="subtitle">Manage your companies and their AI workspaces.</p></div><button class="button button-primary" type="button" data-open-modal><span>＋</span> Add business</button></div>
+          <div class="business-grid" id="business-grid"></div>
+          <p class="empty-state" id="business-empty" hidden>No businesses match your search.</p>
+          <p class="demo-note"><span>ⓘ</span> Demo workspace · Sample data only. AI suggestions are not executed automatically.</p>
+        </section>
+
+        <section class="view" id="view-approvals" aria-labelledby="approvals-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">HUMAN-IN-THE-LOOP</p><h1 id="approvals-title">Approval inbox</h1><p class="subtitle">Review AI-prepared actions before anything moves forward.</p></div><span class="queue-pill"><span class="status-dot"></span><span id="queue-count">0</span> waiting</span></div>
+          <div class="approval-page-list" id="approval-page-list"></div>
+          <p class="empty-state" id="approval-empty" hidden>You’re all caught up. New requests will appear here.</p>
+          <p class="demo-note"><span>ⓘ</span> Approving or declining only changes this local demo. No real business action is taken.</p>
+        </section>
+
+        <section class="view" id="view-insights" aria-labelledby="insights-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">PORTFOLIO INTELLIGENCE</p><h1 id="insights-title">Insights</h1><p class="subtitle">A concise view of trends and opportunities across the portfolio.</p></div><span class="demo-tag">DEMO DATA</span></div>
+          <div class="insight-grid"><article class="insight-card"><span class="insight-symbol purple">↗</span><p class="eyebrow">GROWTH LEADER</p><h2>Juniper Goods</h2><p>Revenue is up 18% month-over-month, led by returning customers.</p><span class="insight-tag positive">Momentum: strong</span></article><article class="insight-card"><span class="insight-symbol orange">⌁</span><p class="eyebrow">COST WATCH</p><h2>Northstar Studio</h2><p>Software expenses rose 6%. Review three subscriptions before renewal.</p><span class="insight-tag warning">Worth a look</span></article><article class="insight-card"><span class="insight-symbol green">✦</span><p class="eyebrow">SUGGESTED NEXT STEP</p><h2>Follow up faster</h2><p>Several warm leads are waiting. Your sales assistant drafted follow-up notes for review.</p><span class="insight-tag neutral">Requires your approval</span></article></div>
+          <article class="panel insights-footnote"><h2>How these insights work</h2><p>Insights in this prototype use illustrative sample data. In a connected product, each observation should link to its source, explain its confidence, and let you decide what happens next.</p></article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="business-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading"><div><p class="eyebrow">PORTFOLIO SETUP</p><h2 id="modal-title">Add a business</h2></div><button class="modal-close" type="button" data-close-modal aria-label="Close dialog">×</button></div>
+      <p class="modal-copy">Create a workspace for a company in your portfolio.</p>
+      <form id="business-form"><label for="business-name">Business name</label><input id="business-name" name="name" required maxlength="60" placeholder="e.g. Northstar Studio"><label for="business-type">Industry</label><select id="business-type" name="type"><option>Professional services</option><option>Retail &amp; e-commerce</option><option>Technology</option><option>Food &amp; hospitality</option><option>Other</option></select><div class="modal-actions"><button class="button button-secondary" type="button" data-close-modal>Cancel</button><button class="button button-primary" type="submit">Create workspace</button></div></form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
